@@ -1,0 +1,265 @@
+\section{Desenvolvimento}
+
+%GRUPOS AQUI%
+\subsection{Problema}
+A gestão financeira pessoal e familiar tem-se tornado um desafio crescente em um contexto marcado por grande instabilidade econômica e o aumento do custo de vida \cite{albernaz2024planejamento}.  Embora existam diversas ferramentas e aplicativos voltados ao controle individual de finanças, ainda são limitadas as soluções eficazes que considerem o controle financeiro compartilhado entre pequenos grupos de até 10 pessoas, como casais, famílias ou colegas de trabalho. A ausência de recursos que permitam o planejamento financeiro colaborativo tende a dificultar a organização de despesas conjuntas, ocasionar conflitos por falta de transparência e elaborar metas em comum.
+
+Além disso, muitas das ferramentas disponíveis no mercado apresentam interfaces complexas ou se restringem a funcionalidades básicas que não contemplam o gerenciamento financeiro compartilhado. A falta de recursos intuitivos para registrar, categorizar, compartilhar e acompanhar as movimentações financeiras entre diferentes usuários representa uma lacuna que pode ser explorada com a tecnologia.
+
+%GRUPOS AQUI%
+Este trabalho propõe o desenvolvimento de um aplicativo de controle financeiro com foco colaborativo, que permita o gerenciamento de finanças por grupos de até 10 pessoas. A proposta é construir um aplicativo intuitivo, que possibilite aos usuários criarem e gerenciarem seus grupos, adicionar membros, registrar entradas e saídas de recursos e acompanharem a evolução das finanças tanto coletivamente quanto individualmente.
+
+\subsection{Pesquisa de Mercado}
+
+Com o propósito de embasar o desenvolvimento de uma solução tecnológica alinhada às demandas reais dos usuários, foi realizada uma pesquisa de mercado fundamentada na análise de aplicativos com objetivos e funcionalidades semelhantes ao trabalho desenvolvido, voltados à gestão financeira em grupo. Essa estratégia metodológica permitiu analisar como as soluções já existentes abordam as necessidades de uma boa gestão financeira.
+
+A pesquisa foi conduzida por meio da busca por termos como ``finanças em grupo'', ``controle financeiro familiar'', ``gestão financeira colaborativa'' e ``despesas compartilhadas''. Os aplicativos selecionados para análise foram \textbf{Mobills} \cite{mobillsAniversario2025}, \textbf{Noh: Conta Conjunta} \cite{noh2025}, \textbf{Fortuno} \cite{fortuno2025} e \textbf{Wisecash} \cite{wisecash2025}.
+
+Foram examinados os seguintes aspectos principais:
+
+\begin{itemize}
+    \item \textbf{Funcionalidades oferecidas}: identificação dos recursos voltados à gestão do capital tanto em grupo quanto individual, divisão de despesas, gráficos, relatórios financeiros, histórico de transações por participante e registro de metas financeiras.
+
+    \item \textbf{Interface e usabilidade}: análise da acessibilidade das funções, clareza das informações e facilidade de navegação, com ênfase na experiência do usuário.
+    
+    \item \textbf{Modelo de negócio}: observação quanto à gratuidade ou presença de planos pagos e limitações.
+
+    \item \textbf{Avaliações e comentários de usuários}: análise das avaliações e relatos deixados por usuários na Play Store, com o intuito de mapear dificuldades e sugestões de melhorias.
+\end{itemize}
+
+%GRUPOS AQUI%
+A análise revelou que, embora existam aplicativos com propostas voltadas ao controle do capital, grande parte das soluções ainda apresenta limitações no que se refere à gestão financeira conjunta em grupos de até 10 pessoas, à transparência entre participantes e à possibilidade de planejamento coletivo. Essa pesquisa forneceu informações importantes para o desenvolvimento do aplicativo, cuja proposta busca ampliar as possibilidades de controle, organização e tomada de decisões de forma individual ou colaborativa.
+
+\subsection{Definição e Estrutura do Modelo de Dados}
+
+\subsubsection{Tabelas}
+A seguir, tem-se uma relação da disposição das tabelas do banco de dados. Cada tabela foi criada com o intuito de armazenar adequadamente as informações dos usuários, além das transações financeiras e à forma de relacionamento dos grupos de usuários.
+
+\begin{itemize}
+\item Tabela \texttt{entrada}: Registra as entradas financeiras dos usuários. Essa tabela inclui o tipo de entrada, valor, data de cadastro, descrição, quantidade de parcelas, valor por parcela, data de término do parcelamento e referência ao usuário que realizou o lançamento.
+
+\item Tabela \texttt{saida}: Semelhante à tabela de \texttt{entrada}, armazena os registros de despesas efetuadas, que possibilitam o controle de gastos parcelados e categorizados por usuário.
+
+\item Tabela \texttt{usuario}: Armazena os dados dos usuários cadastrados na aplicação. Contém os campos chave, nome, \textit{e-mail} e senha.
+
+\item Tabela \texttt{grupo}: Define os grupos de pessoas formados pelos usuários. Inclui nome, descrição, data de criação e data de alteração.
+
+\item Tabela \texttt{pessoasgrupo}: Tabela de associação que registra os vínculos entre usuários e grupos, com atributos como \textbf{chaveusuario}, \textbf{chavegrupo}, data de entrada no grupo e qual dos usuários que é o líder do grupo(administrador).
+
+Na Figura \ref{fig:diagramaclasses} está representado um diagrama de classes com o objetivo de ilustrar as tabelas do banco de dados e seus relacionamentos.
+
+\begin{figure}[h]
+  \centering
+\includegraphics[width=\textwidth,height=0.37\textheight,keepaspectratio]{figuras/diagrama de classes certo.png}
+  \caption{Diagrama de classes referente as tabelas do banco de dados. Imagem própria.}
+  \label{fig:diagramaclasses}
+\end{figure}
+\end{itemize}
+
+\FloatBarrier
+
+\subsubsection{Relacionamentos}
+Os relacionamentos entre as tabelas do banco de dados foram modelados para garantir a integridade referencial e permitir o funcionamento colaborativo do sistema.
+
+\begin{itemize}
+\item A tabela \texttt{usuario} se relaciona  com as tabelas \texttt{entrada}, \texttt{saida} e \texttt{transacoes}, por meio da \textbf{chaveusuario}, permitindo que cada usuário tenha várias transações financeiras vinculadas.
+
+\item A tabela \texttt{grupo} relaciona-se com a tabela \textbf{pessoasgrupo}, na qual cada grupo pode conter múltiplos usuários vinculados.
+
+\item A tabela \texttt{pessoasgrupo} estabelece uma relação entre \texttt{usuario} e \texttt{grupo}, viabilizando que um usuário participe de diversos grupos e que um grupo possua múltiplos usuários associados.
+
+\item As tabelas \texttt{entrada} e \texttt{saida}, embora diretamente associadas ao usuário, estão ligadas aos grupos por meio dos vínculos estabelecidos pela \textbf{pessoasgrupo}, o que possibilita a gestão coletiva das finanças.
+\end{itemize}
+
+\subsection{Ambiente de Desenvolvimento}
+
+A configuração adequada do ambiente de desenvolvimento é uma etapa fundamental para garantir a eficiência e a estabilidade durante o desenvolvimento de aplicações. Essa preparação inicial compreende a escolha das ferramentas, a instalação de dependências, o gerenciamento de pacotes e a estruturação do projeto, assegurando que o processo de desenvolvimento seja padronizado, controlado e facilmente aplicável nos mais variados ambientes.
+
+O \textit{Front-End} do aplicativo foi desenvolvido utilizando o \textit{framework} React Native, uma biblioteca do JavaScript, que permite a criação de interfaces multiplataforma. Para facilitar o processo de desenvolvimento, foi utilizado o \textit{framework} Expo, que oferece um conjunto de ferramentas integradas para execução, empacotamento e publicação de aplicativos, além de simplificar a instalação de dependências e o acesso a funcionalidades nativas.
+
+A linguagem principal utilizada no \textit{Front-End} foi o TypeScript, que adiciona tipagem estática ao JavaScript, proporcionando maior robustez no código. O ambiente de desenvolvimento adotado foi o Visual Studio Code, por possuir um terminal próprio e suporte para o \texttt{React Native}, facilitando o desenvolvimento.
+
+Para testes em dispositivos móveis, foi utilizado o aplicativo \texttt{Expo Go}, que permite a visualização instantânea do app em tempo real, através do escaneamento de um \texttt{qrcode} agilizando o ciclo de desenvolvimento e testes. Na Figura \ref{fig:testeqrcode} ilustra o processo de depuração da aplicação, ao escanear o QR Code no terminal do Visual Studio Code, o Expo GO cria um ambiente de execução local no aparelho, onde é possível \textit{debuggar} o aplicativo em tempo real, apresentando também os \textit{logs} de exceções.
+
+\begin{figure}[H]
+  \centering
+\includegraphics[width=\textwidth,height=0.35\textheight,keepaspectratio]{figuras/testeqrcode.png}
+  \caption{QR Code exibido no terminal para escaneamento no dispositivo móvel. Imagem própria.}
+  \label{fig:testeqrcode}
+\end{figure} 
+
+\subsubsection{Principais bibliotecas utilizadas no \textit{Front-End}}
+
+As bibliotecas instaladas no projeto, fundamentais para o funcionamento e a qualidade do aplicativo, podem ser organizadas conforme suas finalidades:
+
+\begin{itemize}
+    \item \texttt{expo, expo-status-bar, expo-font, expo-constants, expo-linking, expo-linking, expo-ystemui, expo-haptics, expo-splash-screen, expo-blur, expo-symbols, expo-web-browser}: Conjunto de ferramentas e utilidades nativas oferecidos pelo ecossistema do Expo, que simplificam o acesso a funcionalidades do dispositivo, gerenciamento da interface e integração com o sistema operacional.
+
+    \item \texttt{expo-router}: Permite a organização das rotas do aplicativo com base na estrutura de diretórios, facilitando a navegação entre telas e reduzindo a complexidade do código de roteamento.
+
+    \item \texttt{@react-navigation/native, @react-navigation/drawer, @react-navigation/bottom-tabs}: Bibliotecas responsáveis por gerenciar a navegação entre telas.
+
+    \item \texttt{react-native-chart-kit} e \texttt{victory-native}: Utilizadas para a criação de visualizações gráficas, como gráficos de barras e de pizza, essenciais para a apresentação analítica de dados financeiros.
+
+    \item \texttt{moment}: Biblioteca dedicada ao tratamento e manipulação de datas, utilizada para aplicar filtros temporais como mês e ano nas transações.
+
+    \item \texttt{async-storage}: Responsável pelo armazenamento local no dispositivo de informações sensíveis, como o token de autenticação e o endereço IP do servidor conectado.
+
+    \item \texttt{@react-native-picker/picker}: Componente utilizado para seleção de opções em listas suspensas, contribuindo para uma interface mais intuitiva.
+
+    \item \texttt{react-native-gesture-handler, react-native-reanimated, react-native-safe-area-context, react-native-screens}: Bibliotecas que otimizam a responsividade, animações e manuseio de gestos, garantindo a compatibilidade com a experiência nativa do sistema.
+
+    \item \texttt{typescript}, \texttt{eslint}, \texttt{prettier}: Ferramentas de desenvolvimento utilizadas, respectivamente, para a tipagem estática do código, padronização da sintaxe e manutenção da qualidade do código-fonte.
+
+    \item \texttt{jest}, \texttt{jest-expo}, \texttt{react-test-renderer}, \texttt{@types/*}: Conjunto de bibliotecas e tipos utilizados para a criação e execução de testes automatizados, promovendo a robustez e confiabilidade do sistema.
+
+    \item \texttt{react-native-web}, \texttt{react-native-webview}, \texttt{react-dom}, \texttt{react}: Componentes que possibilitam a compatibilidade com múltiplas plataformas, incluindo a navegação em webviews e o suporte ao desenvolvimento web com React.
+\end{itemize}
+
+Essas bibliotecas foram instaladas por meio do gerenciador de pacotes \texttt{npm}, e registradas no arquivo \texttt{package.json}, o que permite a replicação exata do ambiente de desenvolvimento em diferentes máquinas com o comando \texttt{npm install}. Na Figura \ref{fig:package-json} apresentada o conteúdo do arquivo \texttt{package.json} com partes das dependências do projeto.
+
+\begin{figure}[h]
+  \centering
+\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/package.json.png}
+  \caption{Conteúdo do arquivo \texttt{package.json} com as dependências do projeto. Código próprio.}
+  \label{fig:package-json}
+\end{figure} 
+
+\subsubsection{Ambiente do Servidor com Node.js e PostgreSQL}
+
+O \textit{Back-End} do Servidor foi desenvolvido utilizando o \texttt{Node.js}, com o \textit{framework} \texttt{Express}, responsável por definir as rotas da API, para conectar o aplicativo ao banco de dados. Para o gerenciamento do banco de dados relacional, foi utilizado o gerenciador \texttt{PostgreSQL}, um Sistema Gerenciador de Banco de Dados (SGBD), de código aberto e com suporte a transações e múltiplas conexões concorrentes.
+
+A comunicação entre o Servidor e o banco de dados foi feita com a utilização da biblioteca \texttt{pg} (node-postgres), que permite o envio de comandos SQL diretamente ao banco. 
+
+Além do banco de dados, foi utilizada API para manipular as requisições. As consultas necessárias para o aplicativo passaram a ser feitas pela API, que comunicava com o servidor e, posteriormente, com o banco de dados, buscando seu retorno. Esse retorno passa pela API e retorna ao aplicativo.
+
+% DOCKER E CLOUDFLARE
+\subsection{Ambiente de Desenvolvimento com Docker e Cloudflare Tunnel}
+
+Para facilitar a configuração e execução do ambiente de desenvolvimento, foi utilizado o \textit{Docker}, ferramenta que permite criar contêineres isolados para o servidor e o banco de dados. Essa abordagem garante padronização entre os ambientes de desenvolvimento e produção, além de simplificar a implantação do sistema. Foram criados dois contêineres principais: um para o servidor \textit{Node.js} e outro para o banco de dados \textit{PostgreSQL}, definidos por meio do arquivo \texttt{docker-compose.yml}.
+
+\begin{verbatim}
+	version: '3.9'
+	services:
+	postgres:
+	image: postgres:15
+	environment:
+	POSTGRES_USER: usuario
+	POSTGRES_PASSWORD: senha
+	POSTGRES_DB: controle_financeiro
+	
+	api:
+	build: .
+	depends_on:
+	- postgres
+	ports:
+	- "3000:3000"
+\end{verbatim}
+
+Para permitir o acesso externo ao servidor, foi utilizado o \textit{Cloudflare Tunnel}. Essa ferramenta cria um túnel seguro entre o servidor local e a internet, gerando um endereço HTTPS público sem a necessidade de abrir portas na rede. Dessa forma, o aplicativo móvel pôde se comunicar diretamente com a API hospedada localmente, de maneira segura e prática.
+
+\begin{verbatim}
+	cloudflared tunnel --url http://localhost:3000
+\end{verbatim}
+
+A combinação do \textit{Docker} e do \textit{Cloudflare Tunnel} proporcionou um ambiente leve, portátil e seguro, permitindo o teste e a execução completa do sistema em qualquer máquina.
+
+\subsection{Desenvolvimento do Servidor}
+
+Para viabilizar a comunicação entre o aplicativo e o banco de dados, foi desenvolvido um servidor utilizando Node.js, associado ao \textit{framework} Express, para criação de APIs. O servidor é responsável por processar requisições HTTP, acessar o banco de dados PostgreSQL e retornar dados em formato \texttt{JSON} para o aplicativo.
+
+No código, é feita a distinção de responsabilidades com módulos específicos, responsáveis por determinadas funções, para conexão com o banco, definição de rotas para recursos distintos, além de tratamento de inconsistências.
+
+A inicialização do servidor ocorre por meio da instância \texttt{app.listen}, que define a porta utilizada na aplicação (porta 3000). A função \texttt{pool.query} é utilizada para executar comandos SQL diretamente no banco de dados. A Figura \ref{fig:exemplo-servidor} apresenta um exemplo de \textit{endpoint} \texttt{/testdb}, no qual é realizado  uma consulta simples que retorna a data e hora atuais do servidor, testando a integridade da conexão com o banco.
+
+Além disso, foram implementados \texttt{endpoints} para cadastro e consulta de entradas financeiras, saídas, usuários e grupos. Cada \texttt{endpoint} utiliza validações, tratamento de exceções e boas práticas de organização de código.
+
+\begin{figure}[h]
+  \centering
+\includegraphics[width=\textwidth,height=0.37\textheight,keepaspectratio]{figuras/exemploservidor.png}
+  \caption{Exemplo de consulta realizada dinamicamente pelo servidor. Código próprio.}
+  \label{fig:exemplo-servidor}
+\end{figure}
+
+\subsection{Desenvolvimento do Aplicativo}
+
+O objetivo do desenvolvimento do aplicativo é facilitar o controle financeiro no conceito de grupos de até 10 pessoas. As tecnologias escolhidas têm o objetivo de facilitar a manutenção do aplicativo e garantir uma melhor experiência para o usuário. Na Figura \ref{fig:diagramacasosuso} é mostrada a representação das funcionalidades e da interação do usuário com o aplicativo através de um diagrama de casos de uso.
+
+\begin{figure}[h]
+  \centering
+\includegraphics[width=\textwidth,height=0.29\textheight,keepaspectratio]{figuras/diagrama de casos de uso.png}
+  \caption{Diagrama de casos de uso referente ao aplicativo. Imagem própria.}
+  \label{fig:diagramacasosuso}
+\end{figure}
+
+Para conectar o aplicativo ao servidor, foi estabelecida uma comunicação via API por meio de requisições HTTP, utilizando o método \texttt{fetch}. Os dados são transmitidos no formato JSON, com \texttt{cabeçalhos} apropriados para garantir a compatibilidade entre o cliente e o servidor.
+
+As requisições são feitas de forma separada em cada tela, devido aos parâmetros diferentes que devem ser passados para as requisições. Na Figura \ref{fig:codigologinapi} mostra a requisição feita na tela de login, onde os dados de autenticação são enviados por meio de uma requisição "POST" para o \textit{endpoint} \texttt{/usuario/login}, utilizando o IP do servidor previamente salvo no dispositivo.
+
+\begin{figure}[h]
+  \centering
+\includegraphics[width=\textwidth,height=0.27\textheight,keepaspectratio]{figuras/Codigologinapi.png}
+  \caption{Exemplo de POST enviado para a API pela tela de login. Código próprio.}
+  \label{fig:codigologinapi}
+\end{figure}
+
+Após a resposta da API, os dados do usuário são armazenados no dispositivo com o \texttt{AsyncStorage}, permitindo o controle da sessão e o redirecionamento seguro para a tela principal do aplicativo.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Estruturação da Interface e Fluxo de Telas}
+
+O aplicativo foi desenvolvido com o intuito de ser intuitivo, priorizando a simplicidade de uso e a clareza visual. As telas foram organizadas de acordo com os seguintes fluxos principais:
+
+\begin{itemize}
+  \item \textbf{Login e Cadastro}: autenticação de usuários e criação de novos cadastros;
+  \item \textbf{Configuração de Servidor}: definição do IP de conexão com o \textit{Back-End};
+  \item \textbf{Tela Principal}: exibição de saldo, entradas e saídas mensais, com uso de gráficos;
+  \item \textbf{Movimentações}: telas separadas para registro de entradas e saídas financeiras, com suporte a parcelamento e seleção de grupos;
+  \item \textbf{Grupos}: criação e gerenciamento de grupos colaborativos, com controle de membros;
+\end{itemize}
+
+\subsubsection{Metodologia de Desenvolvimento}
+
+Além do teste contínuo, foi abordado um sistema de versionamento do código, com o intuito de facilitar o desenvolvimento e a possibilidade de reverter as alterações em caso de falha no código. Utilizou-se controle de versão via \textit{GitHub}, com pastas separadas por funcionalidades. O projeto adotou boas práticas de separação de camadas:
+\begin{itemize}
+  \item Camada de apresentação (interface do usuário);
+  \item Camada de serviços (comunicação com a API);
+  \item Camada de persistência temporária (uso do \textit{AsyncStorage}).
+\end{itemize}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Análise dos Resultados Obtidos}
+
+A implementação do protótipo do aplicativo de controle financeiro colaborativo permitiu validar a viabilidade do sistema proposto, apesar de, inicialmente, ser limitado. O projeto, desenvolvido em \textit{React Native} com \textit{Back-End} em \textit{Node.js} e banco de dados \textit{PostgreSQL}, foi capaz de atender aos requisitos definidos no planejamento, com destaque para a usabilidade, responsividade e clareza das informações apresentadas ao usuário.
+
+Durante o processo de testes e validações, observou-se que a comunicação entre as camadas da aplicação — \textit{Front-End}, \textit{Back-End} e Banco de Dados — ocorreu de forma estável e eficiente. A aplicação demonstrou adequação ao objetivo de facilitar a organização e o acompanhamento das finanças em grupo, com base na transparência, na categorização de gastos e na visualização dinâmica dos dados.
+
+Os resultados indicam que a proposta contribui para o fortalecimento da educação financeira coletiva, à medida que permite aos usuários compartilhar responsabilidades econômicas, acompanhar metas comuns e registrar movimentações de forma estruturada e acessível.
+
+\subsection{Funcionalidades Desenvolvidas}
+
+O sistema contempla um conjunto robusto de funcionalidades implementadas em módulos organizados e integrados, dentre os quais se destacam:
+
+\begin{itemize}
+  \item \textbf{Cadastro e autenticação de usuários}: sistema de login e cadastro com validação de credenciais e armazenamento local de sessão utilizando \texttt{AsyncStorage}.
+
+  \item \textbf{Criação de grupos financeiros}: funcionalidade que permite a criação de grupos, inserção de nome e descrição, com associação automática ao usuário criador.
+
+  \item \textbf{Gerenciamento de grupos}: visualização dos grupos do usuário, adição de novos membros via \textit{e-mail}, visualização dos integrantes e distinção de usuários líderes.
+
+  \item \textbf{Registro de entradas e saídas}: formulário dinâmico para lançamentos financeiros, com suporte a tipos (à vista, crédito, débito e parcelado), descrição e datas.
+
+  \item \textbf{Edição e exclusão de lançamentos}: possibilidade de modificar ou excluir transações cadastradas, com atualização automática dos totais e gráficos.
+
+  \item \textbf{\textit{Dashboard} principal}: tela de resumo financeiro com saldo mensal por grupo, visualização de totais de entradas e saídas e gráficos analíticos (pizza e barras).
+
+  \item \textbf{Relatório financeiro}: tela com resumo consolidado das movimentações e botão para envio futuro por \textit{e-mail}, com dados recuperados via API.
+
+  \item \textbf{Menu de navegação}: \textit{drawer menu} implementado com navegação lateral, ícones e adaptação automática ao tema claro/escuro.
+
+  \item \textbf{Tela de configurações}: acesso ao IP do servidor (visualização apenas), troca de tema e edição do e-mail para exportação de dados.
+
+  \item \textbf{Persistência e configuração dinâmica}: sistema de armazenamento local das preferências do usuário e do endereço do servidor \textit{Back-End}, permitindo execução em múltiplos ambientes.
+\end{itemize}

@@ -1,0 +1,222 @@
+\section{Resultados}
+
+\subsection{Telas de Acesso e Configuração}
+
+O aplicativo conta com três telas iniciais que desempenham funções essenciais para a autenticação do usuário e para a configuração da comunicação com o servidor: \textbf{Login}, \textbf{Cadastro} e \textbf{Servidor}. Essas interfaces foram desenvolvidas utilizando \textit{React Native} e integram funcionalidades de armazenamento local por meio do \textit{AsyncStorage}, o que possibilita maior fluidez e persistência de dados. O diagrama completo das telas do aplicativo pode ser acessado no seguinte link: \href{https://www.figma.com/design/DAbcqRxOAicGJdC1sXARZ8/Untitled?node-id=0-1&t=aBeZF3kom6d8Kqwi-1}{Figma – Diagrama das Telas do Aplicativo}.
+
+
+\subsubsection{Tela de Login}
+
+A tela de Login permite que o usuário acesse o sistema de acordo com a inserção de suas credenciais(login e senha). O formulário de entrada valida os campos de \textit{e-mail} e senha, buscando no banco de dados localizado no servidor se o usuário possui cadastro, realiza uma requisição do tipo \texttt{POST} para a rota \texttt{/usuario/login}, utilizando o IP previamente configurado na tela de servidor. Caso o login seja bem-sucedido, os dados do usuário, como o nome e a chave respectiva no banco de dados, são armazenados localmente, garantindo acesso contínuo sem a necessidade de novas autenticações a cada consulta. Na Figura \ref{fig:Tela de Login} temos a representação da tela de \textbf{login} do aplicativo; dela, podemos acessar a tela de \textbf{cadastro} e a do \textbf{servidor}. Ao acionar o botão "Entrar", efetuamos \textit{login} na sessão.
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=0.3\textwidth]{figuras/telalogin.png}
+  \caption{Tela de login do aplicativo. Imagem própria.}
+  \label{fig:Tela de Login}
+\end{figure}
+
+\subsubsection{Tela de Cadastro}
+A tela de Cadastro foi projetada para que fosse possível cadastrar novos usuários no sistema. Ela coleta os dados básicos, como nome, \textit{e-mail} e senha. Após as validações, os dados são enviados por meio de uma requisição \texttt{POST} para o endpoint \texttt{/usuario}, responsável por inserir as informações no banco de dados através do servidor. Em caso de sucesso, o usuário recebe uma confirmação e é redirecionado à tela de \textit{login}. A Figura \ref{fig:TelaCadastro} mostra a tela de cadastro do sistema, onde o usuário insere o nome, \textit{e-mail} e a senha. A senha é validada com o campo "confirmar senha", cujo conteúdo deve ser igual ao campo "senha". conseguimos acessar a tela de \textbf{Login} e a tela de \textbf{Servidor}. 
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=0.3\textwidth]{figuras/telacadastro.png}
+  \caption{Tela de Cadastro do aplicativo. Imagem própria.}
+  \label{fig:TelaCadastro}
+\end{figure}
+
+\subsubsection{Tela de Configuração do Servidor}
+
+A tela de Servidor tem como objetivo principal permitir a inserção e o armazenamento do endereço IP para comunicar-se com a API dinamicamente. Ao salvar o IP, o endereço é registrado no armazenamento interno do dispositivo com \texttt{AsyncStorage}, sendo reutilizado por todas as demais telas do sistema em suas requisições. Essa abordagem torna o aplicativo mais flexível. A Figura \ref{fig:TelaServidor} é composta por um campo onde é possível inserir o IP do servidor, concatenando-o com a porta em que está rodando (3000).
+\begin{figure}[h]
+  \centering
+\includegraphics[width=0.3\textwidth]{figuras/telaservidor.png}
+  \caption{Tela de configuração do IP que conecta ao servidor do aplicativo. Imagem própria.}
+  \label{fig:TelaServidor}
+\end{figure}
+
+\subsubsection{Tela Principal}
+A tela principal do aplicativo representa o ponto de acesso do usuário às funcionalidades do aplicativo. Nessa tela, o usuário visualiza o saldo geral do grupo selecionado, os totais de entradas e saídas mensais. É possível consultar os resultados de diferentes grupos dos quais o usuário faz parte, além de selecionar o mês desejado, o que permite uma melhor análise das movimentações.
+
+A interface é composta por três seções principais: o cabeçalho de filtros, a exibição dos totalizadores e o gráfico, além de um componente de segurança, com funcionalidade voltada para esconder valores sensíveis referente as movimentações do usuário \ref{fig:telaprincipalesconder}, demais telas que possuem valores sensíveis também apresentarão esse componente. O cabeçalho permite que o usuário selecione o grupo financeiro e o mês de referência, além de possibilitar a atualização dos dados manualmente. Os totalizadores exibem o saldo do período, apresentando a diferença entre entradas e saídas. O gráfico utiliza a biblioteca \texttt{PieChart} para representar visualmente os dados dos totalizadores, facilitando a compreensão da situação financeira pelo grupo.
+
+Essa tela também disponibiliza botões de ação rápida para registrar novas entradas e saídas, os quais redirecionam o usuário para suas respectivas telas de movimentação. Todos os dados são consultados dinamicamente do servidor via requisições HTTP, com base no grupo e no período selecionados, garantindo atualização em tempo real. A Figura \ref{fig:TelaPrincipal} apresenta o grupo selecionado, o período desejado, e o saldo total resultante da diferença entre as entradas e as saídas, os quais também estão presentes na tela. Além disso, podemos acessar o \textbf{Menu}, a tela de \textbf{Entrada} e a tela de \textbf{Saída}. 
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=\textwidth,height=0.37\textheight,keepaspectratio]{figuras/telaprincipal.jpg}
+  \caption{Tela Principal do aplicativo. Imagem própria.}
+  \label{fig:TelaPrincipal}
+\end{figure}
+
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=\textwidth,height=0.37\textheight,keepaspectratio]{figuras/telaprincipalesconder.jpg}
+  \caption{Tela Principal do aplicativo, componente de esconder valores acionado. Imagem própria.}
+  \label{fig:telaprincipalesconder}
+\end{figure}
+
+\subsubsection{Tela de Registro de Entradas}
+
+A tela de registro de entradas permite ao usuário inserir novos valores de receitas financeiras, com controle sobre o tipo da transação, data, descrição e se é parcelado ou não.
+
+O formulário da tela possui campos para que o usuário insira o valor da entrada, tipo (à vista, crédito, débito ou parcelado), data, quantidade de parcelas e descrição. Quando o usuário seleciona a opção \textit{parcelado} e insere a quantidade de parcelas e um valor, o sistema calcula automaticamente o valor de cada parcela e a data de término da conta, com base no número de parcelas informado. Após o preenchimento, os dados são enviados ao servidor por meio de uma requisição HTTP do tipo \texttt{POST}, sendo armazenados no banco de dados.
+
+Além do formulário de registro, a tela apresenta também uma lista das entradas já cadastradas, exibindo os dados principais de cada transação, como valor, descrição, data e tipo. Essa funcionalidade garante que o usuário acompanhe em tempo real os lançamentos realizados, promovendo maior controle e transparência sobre suas receitas. As Figuras \ref{fig:TelaEntrada1}, \ref{fig:TelaEntrada2} e \ref{fig:TelaEntrada3}, representam a tela de \textbf{Entrada} e suas funcionalidades.
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=\textwidth,height=0.37\textheight,keepaspectratio]{figuras/entrada 1.jpg}
+  \caption{Tela dos lançamentos financeiros de entrada do aplicativo (Parte 1). Imagem própria.}
+  \label{fig:TelaEntrada1}
+\end{figure}
+
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=\textwidth,height=0.37\textheight,keepaspectratio]{figuras/entrada 2.jpg}
+  \caption{Tela dos lançamentos financeiros de entrada do aplicativo (Parte 2). Imagem própria.}
+  \label{fig:TelaEntrada2}
+\end{figure}
+
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=\textwidth,height=0.37\textheight,keepaspectratio]{figuras/entrada 3.jpg}
+  \caption{Tela dos lançamentos financeiros de entrada do aplicativo (Parte 3). Imagem própria.}
+  \label{fig:TelaEntrada3}
+\end{figure}
+
+\subsubsection{Tela de Registro de Saídas}
+
+A tela de registro de saídas foi projetada para permitir que os usuários registrem seus gastos financeiros de forma estruturada e personalizada. Por meio dessa interface, é possível inserir valores de despesas, definir o tipo da transação (como à vista, débito, crédito ou parcelado) e colocar uma descrição.
+
+A interface se adapta dinamicamente ao tipo de transação selecionado. Quando o tipo \textit{parcelado} é escolhido, são exibidos campos adicionais para a quantidade de parcelas, cálculo automático do valor por parcela e estimativa da data de término do parcelamento. A lógica de cálculo é implementada no próprio aplicativo, oferecendo praticidade ao usuário e reduzindo erros de preenchimento.
+
+Ao concluir o preenchimento, os dados são enviados por meio de uma requisição HTTP do tipo \texttt{POST} para o \textit{endpoint} \texttt{/saida}, e a nova transação é armazenada no banco de dados. Parecidamente com a tela de registro de entradas, a tela de saída também exibe uma lista com as saídas registradas, permitindo o acompanhamento detalhado de cada lançamento, incluindo valor, data, tipo e descrição da despesa. Essa funcionalidade contribui para um controle financeiro mais rigoroso e transparente por parte dos usuários. A Figura \ref{fig:TelaSaida} faz referência à tela de \textbf{Saida} e suas funcionalidades. 
+
+\begin{figure}[H]
+  \centering
+\includegraphics[width=0.37\textwidth]{figuras/telasaida.png}
+  \caption{Tela dos lançamentos financeiros de saída do aplicativo. Imagem própria.}
+  \label{fig:TelaSaida}
+\end{figure}
+
+\subsubsection{Tela de Relatório Financeiro}
+
+A tela de relatório financeiro foi desenvolvida com o objetivo de apresentar, de forma  analítica e simplificada, um resumo das movimentações financeiras realizadas no aplicativo durante um período predefinido. A interface permite ao usuário avaliar o desempenho financeiro mensal com base nos totais de entradas, saídas e no saldo final.
+
+Inicialmente, são apresentados os valores totais de entradas e saídas, seguidos do saldo final. Para facilitar a compreensão e promover uma análise intuitiva, são utilizados gráficos, como o gráfico de pizza, que mostra a distribuição percentual das despesas por categoria, e o gráfico de barras, que compara as entradas e saídas ao longo dos meses.
+
+A interface também inclui um botão de ação para o envio do relatório por \textit{e-mail}, funcionalidade prevista para versões futuras. Essa tela consolida informações essenciais para a gestão financeira dos usuários, contribuindo para o monitoramento e a tomada de decisões. As Figuras \ref{fig:telarelatorio1}, \ref{fig:telarelatorio2} e \ref{fig:telarelatorio3}, mostra a tela de \textbf{Relatório Financeiro}, onde temos um resumo das movimentações financeiras simplificado em determinado período de tempo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.25\textwidth]{figuras/relatorio 1.jpg}
+  \caption{Tela de relatório referente às movimentações financeiras feitas pelo usuário (Parte 1). Imagem própria.}
+  \label{fig:telarelatorio1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.25\textwidth]{figuras/relatorio 3.jpg}
+  \caption{Tela de relatório referente às movimentações financeiras feitas pelo usuário (Parte 2). Imagem própria.}
+  \label{fig:telarelatorio2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.25\textwidth]{figuras/relatorio 4.jpg}
+  \caption{Tela de relatório referente às movimentações financeiras feitas pelo usuário (Parte 3). Imagem própria.}
+  \label{fig:telarelatorio3}
+\end{figure}
+
+\subsubsection{Tela de Perfil do Usuário}
+
+A tela de perfil do usuário tem como finalidade exibir informações básicas do usuário e oferecer opções de gerenciamento de sessão. Sua interface foi desenvolvida com foco na simplicidade e clareza, apresenta o nome do usuário e o \textit{e-mail} associado à conta.
+
+Além da visualização dos dados do usuário, a tela contém dois botões principais: um para edição do perfil, e outro para a realização do \textit{logout}. Ao selecionar a opção de saída da conta, o aplicativo solicita a confirmação do usuário, em caso de confirmação, remove os dados armazenados localmente e redireciona para a tela de login.
+
+Essa funcionalidade contribui para uma melhor experiência do usuário, além de garantir segurança e controle sobre os dados de acesso. A Figura \ref{fig:TelaPerfil} mostra a tela de \textbf{Perfil}, representa a tela de edição de perfil ou para encerrar a cessão iniciada pelo usuário no aplicativo. 
+
+\begin{figure}[h]
+  \centering
+\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figuras/perfil.png}
+  \caption{Tela perfil do usuário do aplicativo. Imagem própria.}
+  \label{fig:TelaPerfil}
+\end{figure}
+
+\subsubsection{Tela de Navegação (Menu)}
+
+A navegação principal do aplicativo é estruturada por meio de um menu lateral, cujo desenvolvimento está centralizada no arquivo \texttt{\_layout.tsx}. Essa abordagem permite a definição de um layout global que organiza a disposição de componentes entre as telas do sistema, como \textbf{Perfil}, \textbf{Principal}, \textbf{Grupos}, \textbf{Entradas}, \textbf{Saídas}, \textbf{Relatórios} e \textbf{Configurações}.
+
+O menu é personalizado dinamicamente conforme o tema ativo, podendo ser claro ou escuro, permite uma navegação fluída entre as funcionalidades. Ademais, o menu inclui a funcionalidade de logout, funcinando como o botão de "Sair da Conta" da tela de \textbf{Perfil} que limpa os dados salvos no \textit{AsyncStorage} e redireciona o usuário à tela de \textbf{login}.
+
+Por estar implementado diretamente na estrutura de \textit{layout}, o \textit{drawer} se comporta como um componente persistente, aparecendo apenas para usuários já logados e sendo ocultado nas telas de \textbf{Login}, \textbf{Cadastro} e \textbf{Servidor}. A Figura \ref{fig:TelaMenu} apresenta as abas do menu lateral presente no aplicativo, juntamente com todas as telas acessíveis ao usuário.
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=\textwidth,height=0.47\textheight,keepaspectratio]{figuras/menubranco.png}
+  \caption{Aba menu do aplicativo. Imagem própria.}
+  \label{fig:TelaMenu}
+\end{figure}
+
+
+\subsubsection{Tela de Criação de Grupos}
+
+A tela de criação de grupos permite que o usuário crie grupos de até 10 pessoas, e divida o controle financeiro em um âmbito coletivo. Essa funcionalidade é especialmente relevante em contextos de finanças compartilhadas, como famílias, casais ou equipes de trabalho. Por meio dessa interface, o usuário pode criar novos grupos informando um nome.
+
+Ao acionar o botão de "Salvar Grupo", os dados inseridos são enviados ao banco de dados por meio de uma requisição \texttt{POST} ao \textit{endpoint} \texttt{/grupo} no servidor, que associa automaticamente o grupo ao usuário autenticado. Após a criação, os grupos cadastrados são listados dinamicamente na mesma tela, exibindo nome, descrição e data de criação, para manter um histórico das criações dos grupos. Na Figura \ref{fig:TelaGrupo} está presente a tela de \textbf{Criação de Grupos}, onde podemos criar grupos de pessoas, grupos criados ficarão salvos no histórico com o objetivo de melhorar a experiência do usuário.
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=0.3\textwidth]{figuras/telacriargrupo.png}
+  \caption{Tela de criação de grupos de pessoas do aplicativo. Imagem própria.}
+  \label{fig:TelaGrupo}
+\end{figure}
+
+\subsubsection{Tela de Gerenciamento de Grupos}
+
+A tela de gerenciamento de grupos tem como finalidade permitir que o usuário visualize os grupos dos quais participa, adicione novos membros e acompanhe a composição atual de cada grupo. Essa funcionalidade está diretamente relacionada à lógica colaborativa do aplicativo, permitindo o compartilhamento de informações financeiras entre diferentes usuários vinculados a um mesmo grupo.
+
+A interface apresenta uma listagem dos grupos associados ao usuário autenticado, incluindo nome, descrição e, ao ser selecionado, o formulário para adicionar participantes. A adição de membros é feita a partir do \textit{e-mail} cadastrado, e os dados são enviados ao servidor via requisição \texttt{POST} ao endpoint \texttt{/grupo/adicionar-pessoa}. Em caso de sucesso, a tela é atualizada com a listagem de membros do grupo, que inclui a identificação do líder do grupo com ícone específico. A tela da Figura \ref{fig:TelaGerenciarGrupo} permite a formação de grupos de controle financeiro com gestão descentralizada e participativa.
+\begin{figure}[!htpb]
+  \centering
+\includegraphics[width=0.3\textwidth]{figuras/telagerenciargrupos.png}
+  \caption{Tela de gerenciamento dos grupos de pessoas criados do aplicativo. Imagem própria.}
+  \label{fig:TelaGerenciarGrupo}
+\end{figure}
+
+\subsubsection{Tela de Configurações do Aplicativo}
+
+A tela de configurações do aplicativo permite ao usuário alternar entre o tema claro e o escuro, proporcionando maior controle e personalização da experiência. Sua interface é organizada em seções, preferências, Configurações do Servidor, Dados e Sobre, cada uma delimitada por caixas visuais para facilitar a navegação e a compreensão.
+
+Entre as funcionalidades disponíveis, destacam-se a alternância entre os modos claro e escuro do aplicativo, o controle de notificações, a manipulação das categorias, tanto novas quanto já existentes, e a edição do e-mail destinado à exportação de dados. Embora o campo de IP do servidor esteja visível para conferência, ele é apresentado como não editável nesta tela, uma vez que a alteração deve ser feita diretamente na tela de configuração do servidor. Também estão disponíveis opções para a edição de perfil e senha, as quais ainda estão em desenvolvimento. A Figura \ref{fig:TelaConfigBranco} e a Figura \ref{fig:TelaConfigPreto} apresentam, respectivamente, a tela de configurações com o tema claro e o tema escuro aplicados, mostrando também algumas de suas funcionalidades. Nas imagens \ref{fig:TelaConfigCat1}, \ref{fig:TelaConfigCat2} e  \ref{fig:TelaConfigCat3}, temos a manipulação das categorias para as telas de entradas e saídas. 
+
+\begin{figure}[H]
+  \centering
+\includegraphics[width=0.25\textwidth]{figuras/configuracoes categorias 1.jpg}
+  \caption{Tela configurações, gerenciamento de categorias (Parte 1). Imagem própria.}
+  \label{fig:TelaConfigCat1}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\includegraphics[width=0.25\textwidth]{figuras/configuracoes categorias 2.jpg}
+  \caption{Tela configurações, gerenciamento de categorias (Parte 2). Imagem própria.}
+  \label{fig:TelaConfigCat2}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\includegraphics[width=0.25\textwidth]{figuras/configuracoes categorias 3.jpg}
+  \caption{Tela configurações, gerenciamento de categorias (Parte 1). Imagem própria.}
+  \label{fig:TelaConfigCat3}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+\includegraphics[width=0.25\textwidth]{figuras/telaconfiguracoes.png}
+  \caption{Tela configurações modo claro do aplicativo. Imagem própria.}
+  \label{fig:TelaConfigBranco}
+\end{figure}
+\begin{figure}[H]
+  \centering
+\includegraphics[width=0.25\textwidth]{figuras/telaconfiguracaomodoescuro.png}
+  \caption{Tela configurações modo escuro do aplicativo. Imagem própria.}
+  \label{fig:TelaConfigPreto}
+\end{figure}
+

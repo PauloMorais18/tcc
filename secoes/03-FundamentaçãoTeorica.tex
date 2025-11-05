@@ -1,0 +1,37 @@
+
+\section{Fundamentação Teórica}
+O projeto será desenvolvido com uma arquitetura que combina \textit{frameworks} multiplataforma para interfaces dinâmicas, um ambiente assíncrono para serviços \textit{Back-End} escaláveis e um banco de dados relacional para gestão flexível de dados. Essa integração busca equilibrar desempenho com robustez, garantindo uma experiência fluída tanto com conexão estável quanto em situações de intermitência.
+
+\subsection{Tecnologias de \textit{Back-End}}
+
+\subsubsection{Postgree}
+O PostgreSQL oferece diversos recursos para ajudar desenvolvedores a criar aplicativos, administradores a proteger a integridade dos dados e criar ambientes tolerantes a falhas, além de possibilitar o gerenciamento de dados por parte dos usuários, independentemente do tamanho do conjunto de dados. Além de ser gratuito e de código aberto , o PostgreSQL é altamente extensível \cite{postgresql}. Será utilizado como Banco de Dados principal, ficará localizado em um servidor externo onde os aparelhos enviarão as consultas por meio de uma API Rest.
+
+\subsubsection{Node}
+Ambiente de execução JavaScript assíncrono orientado a eventos, o Node.js foi projetado para criar aplicações de rede escaláveis \cite{nodejs}. Sua vasta biblioteca (npm) e comunidade ativa facilitam a integração com bancos de dados, serviços em nuvem e ferramentas modernas. Além disso, sua arquitetura baseada em \textit{event loop} permite lidar eficientemente com múltiplas conexões simultâneas, o que o torna adequado para o desenvolvimento do aplicativo em questão, em que várias pessoas precisarão conectar-se para acessar o banco de dados do servidor.
+
+\subsection{Tecnologias de Frontend}
+
+\subsubsection{React Native}
+Permite criar aplicativos nativos sem comprometer a experiência do usuário, fornecendo um conjunto de componentes independentes da plataforma utilizada \cite{reactnativedev}. Permite reutilização de código, acesso a APIs e desempenho nativo. Sua comunidade ativa e bibliotecas como Expo e React Navigation, agilizam integrações e reduzem custos de desenvolvimento.
+
+Adotado como base para o desenvolvimento da interface do aplicativo de controle financeiro colaborativo. O React Native permitiu a construção de telas responsivas e interativas, com desempenho otimizado para dispositivos móveis. Por meio de seus componentes e bibliotecas, foram implementadas funcionalidades como navegação entre telas, inserção de dados por formulários e visualização de informações financeiras por gráficos.
+
+\subsubsection{Expo}
+
+Expo é um \textit{framework} de código aberto que facilita o desenvolvimento de aplicativos para Android e iOS. Esse \textit{framework} oferece roteamento baseado em arquivos, uma biblioteca padrão de módulos nativos e muito mais \cite{expo}. Permite que desenvolvedores construam, testem e publiquem aplicativos de forma mais ágil, sem a necessidade de configurar ambientes nativos. Além disso, fornece acesso simplificado a APIs nativas e funcionalidades do dispositivo móvel, como câmera, localização e armazenamento, através de uma abordagem mais acessível para desenvolvedores Front-End.
+
+O Expo Go é um aplicativo desenvolvido com o Expo, mas é único em comparação com outros aplicativos. Ele funciona como um ambiente \textit{sandbox} específico para testar e executar projetos do Expo \cite{expo2}. Isso tornou possível testar o aplicativo diretamente no dispositivo móvel.
+
+\subsubsection{TypeScript}
+TypeScript é uma linguagem de programação fortemente tipada que se baseia em JavaScript, oferecendo melhores ferramentas em qualquer escala \cite{typescript}. Desenvolvido pela Microsoft, ele permite identificar erros em tempo de desenvolvimento, o que contribui para maior confiabilidade e manutenção de projetos. Ao ser compilado para JavaScript padrão, o TypeScript mantém compatibilidade com a maioria dos navegadores e plataformas.
+
+\subsection{Ferramentas para o desenvolvimento}
+
+\subsubsection{Visual Studio Code}
+O Visual Studio Code, é um editor de código-fonte desenvolvido pela Microsoft. Gratuito, leve e multiplataforma, oferece suporte a diversas linguagens de programação e possui uma vasta gama de extensões que otimizam o processo de desenvolvimento \cite{vscode}. No  projeto, o VS Code foi utilizado como ambiente de desenvolvimento para a construção do aplicativo, sua integração com o React Native, facilitou a produtividade no desenvolvimento de interfaces e funcionalidades. 
+
+\subsubsection{GitHub Desktop}
+O GitHub Desktop é uma aplicação que permite a interação com repositórios do GitHub de forma simplificada. Com ele, desenvolvedores podem clonar repositórios e postar suas alterações enviando-as para o GitHub sem a necessidade de comandos no terminal. Trata-se de uma ferramenta útil para tratar o gerenciamento de versões \cite{githubdesktop}.
+
+Durante o desenvolvimento do projeto, o GitHub Desktop foi adotado como ferramenta de versionamento da aplicação, que foi sincronizada com o repositório remoto hospedado no GitHub. Seu uso possibilitou registrar e organizar as alterações realizadas ao longo do tempo, oferecendo uma estrutura clara e possibilitando o acompanhamento do andamento do projeto. Essa prática contribuiu para maior segurança durante as otimizações, permitindo reverter modificações indesejadas, recuperar versões anteriores e manter o controle das implementações de forma eficiente.
